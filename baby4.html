@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For You ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    /* Floating Background Hearts */
+    .bg-heart {
+        position: absolute;
+        top: -10vh;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 2rem;
+        animation: fall linear infinite;
+        z-index: 0;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+        100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    .card {
+        background: rgba(255, 255, 255, 0.9);
+        width: 90%;
+        max-width: 400px;
+        padding: 40px 20px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+        position: relative;
+        z-index: 10;
+        border: 2px solid #fff;
+        transition: transform 0.3s ease;
+    }
+
+    .gif-area img {
+        width: 140px;
+        height: auto;
+        border-radius: 15px;
+        margin-bottom: 15px;
+    }
+
+    h1 {
+        font-family: 'Pacifico', cursive;
+        color: #ff4d6d;
+        font-size: 28px;
+        margin-bottom: 10px;
+    }
+
+    p {
+        font-size: 18px;
+        color: #555;
+        min-height: 50px;
+        margin-bottom: 20px;
+        padding: 0 10px;
+    }
+
+    .buttons {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        position: relative;
+        height: 60px; /* Space for moving button */
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 16px;
+        border-radius: 50px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+        font-weight: 600;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .yes {
+        background: #ff4d6d;
+        color: white;
+    }
+    
+    .yes:hover {
+        transform: scale(1.05);
+        background: #e63950;
+    }
+
+    .no {
+        background: #fff;
+        color: #ff4d6d;
+        border: 2px solid #ff4d6d;
+        position: absolute; /* Allows it to move freely */
+    }
+
+    .hidden {
+        display: none;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="heart-container"></div>
+
+<div class="card">
+    <div class="gif-area">
+        <img id="main-gif" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbXp1ZnF5eGZ5eGZ5eGZ5eGZ5eGZ5eGZ5eGZ5eGZ5eGZ5eCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif" alt="Cute Gif">
+    </div>
+    
+    <h1 id="header-text">Hey You! 💕</h1>
+    <p id="question">Do you know how special you are to me?</p>
+
+    <div class="buttons">
+        <button class="yes" onclick="nextStep()">Yes 💖</button>
+        <button class="no" id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()">No 🙈</button>
+    </div>
+</div>
+
+<script>
+    const content = [
+        {
+            text: "Do you know you make my bad days better?",
+            gif: "https://media.giphy.com/media/Mingx89xJm9uU/giphy.gif"
+        },
+        {
+            text: "Do you know you’re my favorite notification?",
+            gif: "https://media.giphy.com/media/3o7TKoWXm3wkO1ocTv/giphy.gif"
+        },
+        {
+            text: "Do you promise to stay cute forever?",
+            gif: "https://media.giphy.com/media/xTiTnMhJTwNHChdTZS/giphy.gif"
+        },
+        {
+            text: "Will you be my Valentine? 💌",
+            gif: "https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" // Excited GIF
+        }
+    ];
+
+    let index = -1; // Starts at -1 because the first question is hardcoded in HTML
+
+    function nextStep() {
+        index++;
+        
+        // If we still have questions left
+        if (index < content.length) {
+            document.getElementById("question").innerText = content[index].text;
+            document.getElementById("main-gif").src = content[index].gif;
+            
+            // Reset No button position if it moved
+            const noBtn = document.getElementById("noBtn");
+            noBtn.style.transform = "translate(0, 0)";
+            noBtn.style.position = "relative"; 
+            
+            // On the very last question (Proposal), make the No button sneakier
+            if (index === content.length - 1) {
+                noBtn.innerText = "No"; 
+                document.getElementById("header-text").innerText = "One last question...";
+            }
+        } else {
+            // Success State
+            document.querySelector(".card").innerHTML = `
+                <img src="https://media.giphy.com/media/T86i6yDyOYz7y/giphy.gif" style="width:150px; border-radius:15px;">
+                <h1>YAYYYY! 💖</h1>
+                <p style="font-size: 20px; color: #ff4d6d;">
+                    You just made me the happiest person 🥹<br><br>
+                    Happy Valentine’s Day My Love! 💕
+                </p>
+            `;
+            startConfetti();
+        }
+    }
+
+    function moveNo() {
+        const btn = document.getElementById("noBtn");
+        
+        // Ensure it switches to absolute so it can move anywhere
+        btn.style.position = "absolute";
+
+        // Calculate a random position but keep it somewhat near the card so it doesn't disappear completely
+        // We use Math.random() to create random X and Y coordinates
+        const x = (Math.random() - 0.5) * 300; // Moves left/right
+        const y = (Math.random() - 0.5) * 300; // Moves up/down
+
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    // Continuous Background Hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "bg-heart";
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = Math.random() * 3 + 2 + "s"; // Random speed
+        document.body.appendChild(heart);
+
+        // Remove heart after animation to prevent memory leaks
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }
+
+    // Spawn a heart every 300ms
+    setInterval(createHeart, 300);
+
+    // Simple confetti effect for the end
+    function startConfetti() {
+        // Burst of hearts
+        for(let i=0; i<50; i++) {
+            setTimeout(createHeart, i * 50);
+        }
+        document.body.style.background = "linear-gradient(135deg, #ff9a9e 0%, #ff4d6d 100%)";
+    }
+</script>
+
+</body>
+</html>
